@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0",
+  "target": "Emotion-LLaMA-v2 two-stage MER2023 pretrain and finetune workflow",
+  "source_repository": {
+    "path_or_url": "https://github.com/ooochen-30/Emotion-LLaMA-v2",
+    "commit": "5f0a408b193e9b94f1cc53470de707de125fea40",
+    "license": "BSD-3-Clause; MiniGPT-4-derived files retain BSD-3-Clause notices"
+  },
+  "generated_files": {
+    "config.py": {
+      "role": "configuration",
+      "origin": "mixed",
+      "sources": [{"path": "train_configs/emotion_llama_v2_pretrain.yaml; train_configs/emotion_llama_v2_finetune.yaml", "symbols": ["model", "run"], "lines": "all", "evidence": "source-verified"}],
+      "adaptations": ["Composed YAML and registry defaults into a typed config"],
+      "new_glue": ["JSON and CLI overrides"],
+      "verification": ["compiled"]
+    },
+    "data/processors.py": {
+      "role": "processor",
+      "origin": "adapted-source",
+      "sources": [{"path": "minigpt4/processors/blip_processors.py", "symbols": ["BlipCaptionProcessor", "Blip2ImageTrainProcessor", "Blip2ImageEvalProcessor"], "lines": "27-140", "evidence": "source-verified"}],
+      "adaptations": ["Removed registry/OmegaConf construction"],
+      "new_glue": ["Direct factory"],
+      "verification": ["compiled"]
+    },
+    "data/mer_pretrain.py": {
+      "role": "dataset",
+      "origin": "copied-source",
+      "sources": [{"path": "minigpt4/datasets/datasets/mer_datasets.py", "symbols": ["MERDataset", "MER2023Dataset"], "lines": "1-1401", "evidence": "source-verified"}],
+      "adaptations": ["Standalone local module"],
+      "new_glue": [],
+      "verification": ["compiled"]
+    },
+    "data/mer_finetune.py": {
+      "role": "dataset",
+      "origin": "copied-source",
+      "sources": [{"path": "minigpt4/datasets/datasets/mer_datasets_ft.py", "symbols": ["MERDatasetFT", "MER2023DatasetFT"], "lines": "1-1677", "evidence": "source-verified"}],
+      "adaptations": ["Standalone local module"],
+      "new_glue": [],
+      "verification": ["compiled"]
+    },
+    "data/loading.py": {
+      "role": "collator",
+      "origin": "mixed",
+      "sources": [{"path": "minigpt4/runners/runner_base.py", "symbols": ["worker_init_fn", "create_loaders"], "lines": "37-56, 484-570", "evidence": "source-verified"}],
+      "adaptations": ["Direct stage-to-dataset selection"],
+      "new_glue": ["DataLoader factory"],
+      "verification": ["compiled"]
+    },
+    "modeling/eva_vit.py": {
+      "role": "model-implementation",
+      "origin": "adapted-source",
+      "sources": [{"path": "minigpt4/models/eva_vit.py", "symbols": ["VisionTransformer", "create_eva_vit_g"], "lines": "1-419", "evidence": "source-verified"}],
+      "adaptations": ["Localized download helper import"],
+      "new_glue": [],
+      "verification": ["compiled"]
+    },
+    "modeling/modeling_llama.py": {
+      "role": "model-implementation",
+      "origin": "copied-source",
+      "sources": [{"path": "minigpt4/models/modeling_llama.py", "symbols": ["LlamaForCausalLM"], "lines": "1-111", "evidence": "source-verified"}],
+      "adaptations": [],
+      "new_glue": [],
+      "verification": ["compiled"]
+    },
+    "modeling/base.py": {
+      "role": "model-loader",
+      "origin": "adapted-source",
+      "sources": [{"path": "minigpt4/models/base_model.py", "symbols": ["BaseModel", "disabled_train", "LayerNorm"], "lines": "1-242", "evidence": "source-verified"}],
+      "adaptations": ["Localized model and checkpoint imports"],
+      "new_glue": [],
+      "verification": ["compiled"]
+    },
+    "modeling/multimodal_base.py": {
+      "role": "model-implementation",
+      "origin": "adapted-source",
+      "sources": [{"path": "minigpt4/models/minigpt_base.py", "symbols": ["MiniGPTBase"], "lines": "1-410", "evidence": "source-verified"}],
+      "adaptations": ["Localized imports and stopping criterion"],
+      "new_glue": [],
+      "verification": ["compiled"]
+    },
+    "modeling/conv_attention.py": {
+      "role": "model-implementation",
+      "origin": "copied-source",
+      "sources": [{"path": "minigpt4/models/convpro_model.py", "symbols": ["ConvProAttention"], "lines": "1-98", "evidence": "source-verified"}],
+      "adaptations": [],
+      "new_glue": [],
+      "verification": ["compiled"]
+    },
+    "modeling/emotion_llama_v2.py": {
+      "role": "model-implementation",
+      "origin": "adapted-source",
+      "sources": [{"path": "minigpt4/models/emotion_llama_v2.py", "symbols": ["EmotionLLaMAv2"], "lines": "1-211", "evidence": "source-verified"}],
+      "adaptations": ["Removed registry and unused imports"],
+      "new_glue": [],
+      "verification": ["compiled"]
+    },
+    "optimization.py": {
+      "role": "training",
+      "origin": "adapted-source",
+      "sources": [{"path": "minigpt4/common/optims.py; minigpt4/runners/runner_base.py", "symbols": ["LinearWarmupCosineLRScheduler", "optimizer"], "lines": "all", "evidence": "source-verified"}],
+      "adaptations": ["Direct constructors"],
+      "new_glue": [],
+      "verification": ["compiled"]
+    },
+    "checkpointing.py": {
+      "role": "checkpoint",
+      "origin": "adapted-source",
+      "sources": [{"path": "minigpt4/runners/runner_base.py", "symbols": ["_save_checkpoint", "_load_checkpoint"], "lines": "582-651", "evidence": "source-verified"}],
+      "adaptations": ["Standalone functions"],
+      "new_glue": ["URL cache helper"],
+      "verification": ["compiled"]
+    },
+    "train.py": {
+      "role": "training",
+      "origin": "mixed",
+      "sources": [{"path": "train.py; minigpt4/tasks/base_task.py; minigpt4/runners/runner_base.py", "symbols": ["main", "_train_inner_loop", "train"], "lines": "selected lifecycle", "evidence": "source-verified"}],
+      "adaptations": ["Resolved registry/runner/task indirection into an explicit loop"],
+      "new_glue": ["Typed config binding and rank-aware output"],
+      "verification": ["compiled"]
+    },
+    "inference.py": {
+      "role": "inference",
+      "origin": "mixed",
+      "sources": [{"path": "inference.py", "symbols": ["run_single_inference"], "lines": "1-79", "evidence": "source-verified"}],
+      "adaptations": ["Uses a dataset sample and pre-extracted features"],
+      "new_glue": ["Index selection"],
+      "verification": ["compiled"]
+    }
+  },
+  "unverified": [
+    "Full model construction requires Llama-2 weights, EVA checkpoint, Emotion-LLaMA initialization checkpoint and a CUDA environment.",
+    "PyTorch is not installed in the current validation interpreter, so tensor-level Conv-Attention execution was not performed.",
+    "End-to-end optimizer-step and checkpoint-resume behavior were not executed with the 7B model.",
+    "Raw audio/video feature extraction remains an external preparation boundary."
+  ],
+  "notes": [
+    "The source checkpoint format intentionally stores trainable parameters plus optimizer/scaler/config.",
+    "The source accumulation loop does not divide loss by accum_grad_iters; this behavior is preserved."
+  ]
+}

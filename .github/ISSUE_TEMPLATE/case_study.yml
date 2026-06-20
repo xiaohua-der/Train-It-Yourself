@@ -1,0 +1,23 @@
+name: Repository case study
+description: Share a difficult workflow that should exercise the skill
+title: "[Case study] "
+labels: ["case-study"]
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Repository URL
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow to extract
+      description: Include command, config, model, dataset, and train/eval target.
+    validations:
+      required: true
+  - type: textarea
+    id: difficulty
+    attributes:
+      label: Why it is difficult
+      description: Registries, dynamic config, multimodality, custom loss, distributed runtime, etc.

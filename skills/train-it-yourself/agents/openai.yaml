@@ -1,0 +1,4 @@
+interface:
+  display_name: "Train It Yourself"
+  short_description: "Extract training code you can understand"
+  default_prompt: "Use $train-it-yourself to extract this repository workflow into readable, source-faithful code that I can inspect, modify, train, and test myself."

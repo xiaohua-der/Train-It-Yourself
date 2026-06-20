@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.0",
+  "target": "Emotion-LLaMA-v2 two-stage MER2023 pretrain and finetune workflow",
+  "source_commit": "5f0a408b193e9b94f1cc53470de707de125fea40",
+  "selected_scope": [
+    "MER2023 pretraining dataset semantics",
+    "MER2023_ft reasoning/thinking finetuning semantics",
+    "EVA peak-frame encoding",
+    "pre-extracted EVA video and Whisper audio features",
+    "Conv-Attention fusion",
+    "Llama-2 plus LoRA causal-language-model training",
+    "DDP, AMP, accumulation, scheduler, checkpoint and resume"
+  ],
+  "excluded_scope": [
+    "COCO/VQA/general MiniGPT-v2 mixed datasets",
+    "web demo",
+    "raw Whisper/EVA feature extraction",
+    "benchmark-specific scoring scripts"
+  ],
+  "entrypoints": {
+    "train": "train.py",
+    "infer": "inference.py"
+  },
+  "modules": {
+    "config.py": {"role": "configuration", "required": true},
+    "data/processors.py": {"role": "processor", "required": true},
+    "data/mer_pretrain.py": {"role": "dataset", "required": true},
+    "data/mer_finetune.py": {"role": "dataset", "required": true},
+    "data/loading.py": {"role": "collator", "required": true},
+    "modeling/eva_vit.py": {"role": "model-implementation", "required": true},
+    "modeling/modeling_llama.py": {"role": "model-implementation", "required": true},
+    "modeling/base.py": {"role": "model-loader", "required": true},
+    "modeling/multimodal_base.py": {"role": "model-implementation", "required": true},
+    "modeling/conv_attention.py": {"role": "model-implementation", "required": true},
+    "modeling/emotion_llama_v2.py": {"role": "model-implementation", "required": true},
+    "optimization.py": {"role": "training", "required": true},
+    "checkpointing.py": {"role": "checkpoint", "required": true},
+    "train.py": {"role": "training", "required": true},
+    "inference.py": {"role": "inference", "required": true}
+  },
+  "behavior": {
+    "training_style": "explicit-loop",
+    "parameterization": "dataclass+json+cli",
+    "model_localized": true,
+    "training_lifecycle_visible": true
+  },
+  "modification_points": {
+    "data": ["data/mer_pretrain.py", "data/mer_finetune.py"],
+    "processor": ["data/processors.py"],
+    "model": ["modeling/emotion_llama_v2.py", "modeling/conv_attention.py"],
+    "loss": ["modeling/multimodal_base.py", "modeling/modeling_llama.py"],
+    "trainable_policy": ["modeling/base.py", "config.py"],
+    "optimization": ["optimization.py", "train.py"],
+    "checkpoint": ["checkpointing.py"],
+    "inference": ["inference.py"]
+  }
+}
